@@ -54,6 +54,18 @@ These go into the presentation notes.
 
 *What the agent did:* moved the sales and stores files into `data/`, checked they load, trained the model on the real data, checked the results (bias, a suspicious forecast, the baselines), ran the app on the real model, pinned package versions, and committed the trained model.
 
+**Prompt 8** (answering "Shall I start on the slides and presentation notes?")
+
+> Start the slides
+
+*What the agent did:* drafted a 15-slide deck with speaker notes. It computed two extra checks for the slides (errors by store type, Labor Day week error), checked the chart colors with a color-blindness validator, and flagged the IHL Group statistic as unverified because the source page could not be opened.
+
+**Prompt 9** (answering "Shall I write the Word presentation notes next?")
+
+> Write the notes
+
+*What the agent did:* wrote `presentation/Presentation_Notes.docx`: talking points for each slide, a technical appendix, every prompt (to the agent and from the app to the LLM), the dataset link, and references. It checked the file by exporting it to PDF through Word.
+
 ---
 
 ## Prompts the app sends to the LLM
