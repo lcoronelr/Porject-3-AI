@@ -1,0 +1,10 @@
+# Secrets: each person keeps their own API key in .env
+.env
+
+# Data: download from Kaggle into data/ (see README)
+data/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
