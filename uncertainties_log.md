@@ -10,7 +10,7 @@ Moments where the coding agent's code or advice needed checking, and how each wa
 
 2. **Lag features can leak the answer.**
    "Last week's sales" is the strongest predictor, but it must come only from weeks before the one being predicted.
-   *Resolution:* all lags are built with a shift within each store-department series, so the target week is never included. The app builds the same features from history only.
+   *Resolution:* each lag is looked up by date within the same store and department (sales from 1, 2, 3, 4 and 52 weeks earlier), so the target week is never included. The app builds the same features from history only.
 
 3. **Is the model actually better than a naive guess?**
    A high R² is easy on this data because big departments are always big.
@@ -26,6 +26,9 @@ Moments where the coding agent's code or advice needed checking, and how each wa
 
 6. **The LLM could invent numbers.**
    *Resolution:* the rule layer (plain Python) makes the decision and computes every figure. The LLM only writes the memo from the figures it is given.
+
+7. **Code was first tested on made-up stand-in data** because the Kaggle files need a login to download.
+   *Resolution:* no metric from stand-in data is reported anywhere; all reported metrics come from a run on the real files.
 
 8. **The agent's first environment setup failed.**
    Creating the Python virtual environment inside the project folder broke because the folder path was longer than Windows allows.
@@ -45,5 +48,30 @@ Moments where the coding agent's code or advice needed checking, and how each wa
 11. **Data files are kept out of the repository.**
     *Resolution:* each teammate downloads the CSVs from Kaggle (README step 2). This keeps the dataset's source and license with Kaggle and keeps the repo small.
 
-7. **Code was first tested on made-up stand-in data** because the Kaggle files need a login to download.
-   *Resolution:* no metric from stand-in data is reported anywhere; all reported metrics come from a run on the real files.
+12. **Some weekly sales are negative.**
+    1,285 of 421,570 rows (0.3%) have negative weekly sales, most likely weeks where returns exceeded sales in a small department.
+    *Resolution:* kept in training and testing, since they are real outcomes and dropping them would flatter the metrics. The rule layer floors any negative forecast at $0 before comparing it with inventory.
+
+13. **The model chosen on validation was not the best on the test set.**
+    The neural network won on the validation weeks (MAE $1,876 vs. $1,925), so it was chosen. On the test weeks, linear regression was slightly better (MAE $1,445 vs. $1,477).
+    *Resolution:* the neural network was kept. Switching after seeing test results would use the test set to choose the model, and the test score would no longer be an honest estimate. The two models are close, which suggests the extra complexity of the neural network adds little here.
+
+14. **The model beats naive guesses, but only modestly.**
+    Test MAE: neural network $1,477; "same as last week" $1,595 (7.4% worse); "same week last year" $1,751. R² is 0.984, but the baselines also reach 0.975, because big departments are always big.
+    *Resolution:* the presentation leads with MAE against the baselines, not R². The typical (median) miss is 8.8% of a department's weekly sales, on an average of $16,376 per department-week.
+
+15. **The model leans low.**
+    It under-forecast 63% of department-weeks in the test period; the chain total came in under actual in 20 of 26 weeks and 2.0% short overall. Under-forecasting means under-ordering and stockouts.
+    *Resolution:* stated as a limitation. The safety-stock slider in the app (default 15%) is the business control that absorbs this bias.
+
+16. **Holidays the data doesn't flag are missed.**
+    The week of July 4, 2012 had $51.2M in chain sales against a $47.8M forecast. The dataset only flags Super Bowl, Labor Day, Thanksgiving and Christmas weeks.
+    *Resolution:* stated as a limitation; adding July 4 and other events as features is a possible improvement.
+
+17. **A forecast that looked wrong was checked against history.**
+    The app's first run (Store 1, Dept 1, week of Nov 2, 2012) forecast $37,867, 57% above the recent four-week average, which looked like an error.
+    *Resolution:* the department's history showed the same week in 2011 jumped to $39,886 before falling back, and 2012 sales had been climbing toward it. The model had learned a real early-November spike, and the app flags it as a demand spike for the manager.
+
+18. **Teammates' installs could break the saved model.**
+    A model saved with one scikit-learn version may not load, or may behave differently, under another.
+    *Resolution:* `requirements.txt` pins the exact versions used for training.

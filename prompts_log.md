@@ -48,6 +48,12 @@ These go into the presentation notes.
 
 *What the agent did:* cloned the team repository, moved the code into it, changed the data loader for the new dataset's file names and day/month/year dates, added a README with setup steps for teammates, and committed to `main`.
 
+**Prompt 7** (with the three dataset files attached)
+
+> here are the files
+
+*What the agent did:* moved the sales and stores files into `data/`, checked they load, trained the model on the real data, checked the results (bias, a suspicious forecast, the baselines), ran the app on the real model, pinned package versions, and committed the trained model.
+
 ---
 
 ## Prompts the app sends to the LLM

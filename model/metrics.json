@@ -1,0 +1,66 @@
+{
+  "chosen_model": "Neural network",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "roll_4",
+    "lag_52",
+    "IsHoliday",
+    "Temperature",
+    "Fuel_Price",
+    "MarkDown_Total",
+    "CPI",
+    "Unemployment",
+    "Size",
+    "week_of_year",
+    "Type"
+  ],
+  "split": {
+    "train": [
+      "2011-02-04",
+      "2012-04-27"
+    ],
+    "test": [
+      "2012-05-04",
+      "2012-10-26"
+    ],
+    "train_rows": 185444,
+    "test_rows": 74389
+  },
+  "validation": {
+    "Linear regression": {
+      "MAE": 1925.3610759903734,
+      "R2": 0.9675158377520201,
+      "WMAE": 1906.7741608258566
+    },
+    "Neural network": {
+      "MAE": 1875.6986571394493,
+      "R2": 0.9701776263435058,
+      "WMAE": 1925.751312349616
+    }
+  },
+  "test": {
+    "Linear regression": {
+      "MAE": 1444.810157386837,
+      "R2": 0.9827056889492725,
+      "WMAE": 1468.9563832263514
+    },
+    "Neural network": {
+      "MAE": 1477.4513401283516,
+      "R2": 0.9840812216695559,
+      "WMAE": 1537.023506026034
+    },
+    "Baseline: same as last week": {
+      "MAE": 1594.9952960787211,
+      "R2": 0.9751831637731795,
+      "WMAE": 1671.9602141402383
+    },
+    "Baseline: same week last year": {
+      "MAE": 1751.3369818118272,
+      "R2": 0.974126728637304,
+      "WMAE": 1761.6456851905732
+    }
+  },
+  "median_pct_error": 0.08827294113119263,
+  "mean_weekly_sales_test": 16375.955795614944
+}
