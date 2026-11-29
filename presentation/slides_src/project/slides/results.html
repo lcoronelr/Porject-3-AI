@@ -1,0 +1,25 @@
+<section id="results">
+<p class="eyebrow">02 · How well it forecasts</p>
+<h2>Our model misses by $1,477 a week on average, 7% less than repeating last week</h2>
+<table style="margin-top:48px">
+<tr><th style="width:46%">Average miss per department-week (lower is better)</th><th style="width:27%">Validation, Feb–Apr 2012</th><th style="width:27%">Test, May–Oct 2012</th></tr>
+<tr><td><b>Neural network (chosen)</b></td><td><b>$1,876</b></td><td><b>$1,477</b></td></tr>
+<tr><td>Linear regression</td><td>$1,925</td><td>$1,445</td></tr>
+<tr><td>Guess: same as last week</td><td>$1,996</td><td>$1,595</td></tr>
+<tr><td>Guess: same week last year</td><td>$2,047</td><td>$1,751</td></tr>
+</table>
+<div style="display:flex; gap:64px; margin-top:44px">
+<p class="small" style="flex:1">We chose on validation, before opening the test months. Linear regression did slightly better on test, but switching then would have used the test set to choose.</p>
+<p class="small" style="flex:1">R² is 0.984, but the simple guesses reach 0.975 too. On test weeks the median miss was 8.8% of a department’s sales (74,389 forecasts).</p>
+</div>
+<div class="foot"><p>BUS 3015 · Retail Demand Planner</p><p class="pg"></p></div>
+<aside>The table is the whole model-selection story in one place. Mean absolute error (MAE) is the average miss in dollars per department per week; lower is better.
+
+Validation (Feb–Apr 2012, 37,321 department-weeks): models trained on Feb 2011 – Jan 2012 only. The neural network had the lower error ($1,876 vs. $1,925), so we kept it.
+
+Test (May–Oct 2012, 74,389 department-weeks): both models refit on everything before May, scored once. The network beats repeating last week by 7% and same-week-last-year by 16%. Linear regression scored slightly better here ($1,445 vs. $1,477). We kept the validation winner because choosing after seeing test results would turn the test score into a second validation score, no longer an honest estimate. The two are close, so the network’s extra complexity adds little; linear regression would be a reasonable, simpler choice.
+
+The 8.8% median miss is a retrospective test result. The app’s ±10% range uses the validation figure (10.25%) instead, because it was fixed before the test months were used.
+
+Why not lead with R²: it is about 0.98 even for naive guesses, so it doesn’t show whether the model adds value.</aside>
+</section>

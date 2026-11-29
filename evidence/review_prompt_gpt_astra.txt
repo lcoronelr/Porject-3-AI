@@ -1,0 +1,31 @@
+You are reviewing a university group project before submission. Be a demanding but fair grader. Find what still needs to change; do not rewrite the work.
+
+ATTACHED
+1. Assignment: "Project 3: Business Automation" (BUS 3015), including its rubric.
+2. Slides PDF (16 slides) — submitted as a PDF.
+3. Presentation notes PDF — submitted as a Word document; must complement the slides, include every AI prompt used, and link the dataset.
+4. uncertainties_log.md — a log of design decisions and checks made while building the app.
+
+PROJECT SUMMARY
+A Streamlit app forecasts next week's sales for one store department (neural network trained on the Kaggle "Retail Data Analytics" Walmart data, time-based train/validation/test split), compares the forecast plus safety stock with inventory using simple rules (stockout / overstock / balanced), and sends the result to Claude Opus 5.5, which writes a replenishment memo. All metrics come from real runs of the code; do not "correct" a number unless it contradicts another number in the materials.
+
+KNOWN OPEN ITEMS (do not report these; we are fixing them)
+- Team member names and presenter split are placeholders.
+- The $1.73T IHL Group statistic and its Chain Store Age citation (year, headline) are unverified placeholders.
+- Slide 14's speaker notes have a placeholder for the team's own story about the coding agent.
+
+PLEASE CHECK
+1. Requirements: go through every requirement in the assignment (sections 1–5 and the deliverables list) and say whether the materials clearly meet it. Quote the requirement and point to the slide or notes section that meets it, or say what is missing.
+2. Rubric: score each of the four criteria (Technical & Methodological Rigor, Interpretation & Insight, Clarity & Professionalism, Overall Quality) out of 5, with one or two sentences of justification and the single change most likely to raise the score.
+3. Consistency: every figure, date and claim must match between the slides and the notes (e.g., MAE values, percentages, costs, row counts, slide numbers). List any mismatch with both locations.
+4. Methodology: anything a skeptical instructor could challenge — validation, leakage, metric choice, model selection, the cost estimates, the fairness claim.
+5. Citations: APA 7 consistency, in-text citations matching the reference list, and any claim that needs a source but has none.
+6. Clarity and design: slides that are too dense, unclear, or have typos; titles that don't match their content; anything that would read poorly projected.
+7. Reflection: is the limitations / ethics / working-with-the-agent material specific and critical enough, or generic?
+8. Presentation: estimated speaking time for 16 slides, and any slide that should be cut or merged.
+
+OUTPUT FORMAT
+A. A table of issues: # | Location (slide # or notes section) | Issue | Severity (must fix / should fix / nice to have) | Suggested fix.
+B. The rubric scores from item 2.
+C. A prioritized action list of no more than 10 items, most important first.
+Mark anything you are unsure about as "uncertain" rather than guessing.

@@ -1,0 +1,28 @@
+<section id="data">
+<p class="eyebrow">02 · The data</p>
+<h2>143 weeks of sales from a real US retail chain, 2010 to 2012</h2>
+<div style="display:flex; gap:80px; margin-top:64px">
+<div style="width:760px; display:grid; grid-template-columns:1fr 1fr; gap:48px 40px">
+<div class="stat"><p class="big">421,570</p><p class="label">department-weeks of sales</p></div>
+<div class="stat"><p class="big">45</p><p class="label">stores, in three size types (A, B, C)</p></div>
+<div class="stat"><p class="big">81</p><p class="label">departments, anonymized by number</p></div>
+<div class="stat"><p class="big">143</p><p class="label">weeks of sales, Feb 5, 2010 to Oct 26, 2012</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:20px">
+<h3>Each row holds</h3>
+<ul style="font-size:28px; line-height:1.45; margin:0; padding-left:36px">
+<li>Weekly sales in dollars (the prediction target)</li>
+<li>Store type and size</li>
+<li>Holiday-week flag</li>
+<li>Temperature, fuel price, CPI, unemployment</li>
+<li>Promotional markdowns (recorded from November 2011)</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p>Data: Singh (n.d.), Retail Data Analytics, Kaggle; originally Walmart (2014)</p><p class="pg"></p></div>
+<aside>Dataset: Retail Data Analytics on Kaggle — https://www.kaggle.com/datasets/manjeetsingh/retaildataset. It is a re-upload of the data Walmart released for a 2014 Kaggle forecasting competition: real weekly sales for 45 stores, by department.
+
+Three files: weekly sales by store and department (143 Fridays, Feb 5, 2010 to Oct 26, 2012); store type and size; and weekly conditions for each store (holiday flag, temperature, fuel price, markdowns, CPI, unemployment), which run longer: 182 Fridays, to Jul 26, 2013.
+
+Things we handled: dates are written day/month/year; markdowns are blank before November 2011 (we treat blank as no markdown); 0.3% of weeks have negative sales, likely returns, which we kept.</aside>
+</section>

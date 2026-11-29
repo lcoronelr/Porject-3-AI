@@ -42,7 +42,8 @@ if not (MODEL_DIR / "sales_model.joblib").exists():
 
 model, metrics = load_model(), load_metrics()
 sales, context, stores = load_data()
-typical_error = metrics["median_pct_error"]
+# Rule-of-thumb range: median % miss on the validation weeks (set before the test weeks were used).
+typical_error = metrics["band_pct_error"]
 
 st.title("Retail Demand Planner")
 st.caption("Forecast next week's department sales, check it against inventory, and draft the replenishment memo.")
@@ -73,7 +74,7 @@ with st.sidebar:
     is_holiday = st.checkbox("Holiday week", bool(ctx_row["IsHoliday"]), key=f"hol-{key}")
     temperature = st.number_input("Expected temperature (°F)", value=float(ctx_row["Temperature"]), step=1.0, key=f"tmp-{key}")
     fuel = st.number_input("Fuel price ($/gal)", value=float(ctx_row["Fuel_Price"]), step=0.05, key=f"fuel-{key}")
-    markdown = st.number_input("Planned markdowns, store total ($)", min_value=0.0,
+    markdown = st.number_input("Planned markdowns, whole store ($)", min_value=0.0,
                                value=float(ctx_row["MarkDown_Total"]), step=500.0, key=f"md-{key}")
 
     st.header("3. Inventory")
@@ -109,12 +110,12 @@ if run:
         prompt = rules.build_prompt(decision, store, dept, store_type, week, safety_pct, markdown, typical_error)
         try:
             with st.spinner("Drafting the memo..."):
-                memo, memo_error = llm.generate_memo(rules.SYSTEM_PROMPT, prompt), None
+                (memo, memo_model), memo_error = llm.generate_memo(rules.SYSTEM_PROMPT, prompt), None
         except Exception as e:  # show the prediction even if the LLM call fails
-            memo, memo_error = None, str(e)
+            memo, memo_model, memo_error = None, None, str(e)
         actual = series.loc[series["Date"] == week, TARGET]
         st.session_state["result"] = {
-            "key": key, "decision": decision, "prompt": prompt, "memo": memo, "memo_error": memo_error,
+            "key": key, "decision": decision, "prompt": prompt, "memo": memo, "memo_model": memo_model, "memo_error": memo_error,
             "actual": float(actual.iloc[0]) if len(actual) else None,
             "history": history.tail(26)[["Date", TARGET]], "week": week,
         }
@@ -132,12 +133,15 @@ else:
     change = (d["forecast"] / d["recent_avg"] - 1) if d["recent_avg"] > 0 else 0
     c1.metric("Forecast sales, week of " + f"{result['week']:%b %d}", f"${d['forecast']:,.0f}",
               f"{change:+.0%} vs. 4-week average")
-    c2.metric("Likely range", f"${d['range_low']:,.0f} – ${d['range_high']:,.0f}")
+    c2.metric(f"Rough range (±{typical_error:.0%} rule of thumb)", f"${d['range_low']:,.0f} – ${d['range_high']:,.0f}",
+              help="The forecast plus or minus the model's median miss on validation weeks (Feb–Apr 2012). "
+                   "Not a confidence interval: about half of past misses were larger.")
     c3.metric("Inventory cover", f"{d['weeks_of_cover']:.1f} weeks", f"${d['on_hand']:,.0f} on hand", delta_color="off")
 
     if d["tier"] == "STOCKOUT RISK":
         st.error(f"**Stockout risk.** Inventory is below the stock target of ${d['target_stock']:,.0f}. "
-                 f"Recommended order: **${d['action_amount']:,.0f}**.")
+                 f"Suggested order: **${d['action_amount']:,.0f}** at retail value. Check open orders, "
+                 f"lead time and which items (SKUs/units) before ordering.")
     elif d["tier"] == "OVERSTOCK RISK":
         st.warning(f"**Overstock risk.** Inventory is ${d['action_amount']:,.0f} above the stock target "
                    f"of ${d['target_stock']:,.0f}. Pause incoming orders and move excess stock.")
@@ -163,6 +167,7 @@ else:
         st.subheader("Replenishment memo (LLM)")
         if result["memo"]:
             st.markdown(result["memo"])
+            st.caption(f"Drafted by {result.get('memo_model') or 'Claude'}. Check every figure against the numbers above.")
         else:
             st.warning(f"The memo could not be generated: {result['memo_error']}")
 
@@ -176,4 +181,11 @@ else:
                  f"{metrics['split']['train'][1]} and tested on {metrics['split']['test'][0]} to "
                  f"{metrics['split']['test'][1]} ({metrics['split']['test_rows']:,} store-department weeks).")
         st.dataframe(pd.DataFrame(metrics["test"]).T.style.format({"MAE": "${:,.0f}", "WMAE": "${:,.0f}", "R2": "{:.3f}"}))
-        st.caption("MAE = average miss in dollars. WMAE = the metric from Walmart's Kaggle forecasting competition, which counts holiday weeks five times.")
+        st.caption("MAE = average miss in dollars (lower is better). WMAE = the metric from Walmart's Kaggle forecasting "
+                   "competition, which counts holiday weeks five times. Test weeks are a one-time retrospective check.")
+        st.markdown(f"**Validation weeks {metrics['split']['validation'][0]} to {metrics['split']['validation'][1]}** "
+                    "(train-only fit; used to choose the model and set the range)")
+        st.dataframe(pd.DataFrame(metrics["validation"]).T.style.format({"MAE": "${:,.0f}", "WMAE": "${:,.0f}", "R2": "{:.3f}"}))
+        st.caption(f"Rough range in the app: ±{metrics['band_pct_error']:.1%} (median miss on validation weeks). "
+                   f"Retrospective median miss on test weeks: {metrics['test_median_pct_error']:.1%}. "
+                   "Both leave out weeks with sales under $1,000 in absolute value.")

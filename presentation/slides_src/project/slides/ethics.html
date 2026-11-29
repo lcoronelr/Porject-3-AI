@@ -1,0 +1,20 @@
+<section id="ethics" class="alt">
+<p class="eyebrow">04 · Safety, privacy and ethics</p>
+<h2>What could go wrong if a real retailer relied on it</h2>
+<div class="grid2">
+<div class="card" style="--i:0"><h3>People may trust the memo too much</h3><p class="body">A confident memo is easy to follow without checking. The app only recommends; a person places the order, with the numbers shown beside the memo.</p></div>
+<div class="card" style="--i:1"><h3>The LLM can add what we didn’t say</h3><p class="body">Test memos got every number right, yet some claimed the store-wide markdowns would lift this department’s sales. Memos still need review.</p></div>
+<div class="card" style="--i:2"><h3>Company data leaves the building</h3><p class="body">Store sales are sent to an outside AI provider. A real deployment needs a business agreement on data retention, and keys kept out of code.</p></div>
+<div class="card" style="--i:3"><h3>Errors aren’t spread evenly</h3><p class="body">Type-C stores were under-forecast in 70% of department-weeks, vs. 64% for type A and 59% for type B. Errors should be monitored by store group.</p></div>
+</div>
+<div class="foot"><p>BUS 3015 · Retail Demand Planner</p><p class="pg"></p></div>
+<aside>Privacy: the dataset is aggregated at the store-department level, with no customer information. The main issue is business confidentiality: sales data goes to an outside API, so a company would need a contract that limits how long the provider keeps it. Our API key is stored in a local .env file that is never committed.
+
+Safety: the app never places orders. It recommends, and a human decides. The prompt it sent is visible, so a manager can check the memo against the numbers.
+
+A concrete LLM example: in our test memos every number matched, but some said the $18,342 of planned markdowns would push this department’s demand higher. That figure is a whole-store total, so the claim was unsupported. We now label it as a store total in the prompt and ask the memo to check whether the promotion covers the department.
+
+Uneven errors: in the test months type-C stores (6 stores, 7,351 department-weeks) were under-forecast 70% of the time with an average miss of $977; type A (22 stores, 38,250) 64% and $1,734; type B (17 stores, 28,788) 59% and $1,264. Type-C misses are smaller in dollars because those stores sell less, but they lean low more often. We did not observe stockouts or lost sales, since the data has no inventory; the concern is that blind trust would push smaller stores toward under-ordering more often. A real deployment should track errors by store group.
+
+Jobs: a tool like this changes the replenishment planner’s work, from calculating to reviewing.</aside>
+</section>

@@ -1,0 +1,23 @@
+<section id="pipeline" class="alt">
+<p class="eyebrow">01 · Our solution</p>
+<h2>One click runs four steps, from store data to a manager’s memo</h2>
+<div class="cards" style="margin-top:72px; gap:0; align-items:stretch">
+<div class="card" style="--i:0"><p class="num">1 · DATA</p><h3>Store, department, week</h3><p class="body">Sales history, holiday, temperature, fuel price, planned markdowns, inventory on hand</p></div>
+<x-connector head="end" style="width:72px; align-self:center; color:#5C6669; border-width:3px"></x-connector>
+<div class="card" style="--i:1"><p class="num">2 · PREDICT</p><h3>Next week’s sales</h3><p class="body">A trained neural network forecasts the department’s sales in dollars, with a rough ±10% range</p></div>
+<x-connector head="end" style="width:72px; align-self:center; color:#5C6669; border-width:3px"></x-connector>
+<div class="card" style="--i:2"><p class="num">3 · DECIDE</p><h3>Stockout, overstock or balanced</h3><p class="body">Forecast plus safety stock is compared with inventory to set the order amount</p></div>
+<x-connector head="end" style="width:72px; align-self:center; color:#5C6669; border-width:3px"></x-connector>
+<div class="card" style="--i:3"><p class="num">4 · WRITE</p><h3>Replenishment memo</h3><p class="body">Claude writes the department manager a memo with the actions for that decision</p></div>
+</div>
+<p class="lede">The model is trained once and saved. The app loads it, so no step retrains, and nothing is copied between tools.</p>
+<div class="foot"><p>BUS 3015 · Retail Demand Planner</p><p class="pg"></p></div>
+<aside>This is the assignment’s pipeline: business data, then a machine-learning prediction, then decision and LLM processing, then a business output.
+
+1. The user picks a store, department and week, and enters conditions and current inventory.
+2. Our saved neural network forecasts next week’s sales. The ±10% range around it is a rule of thumb: the model’s median miss on validation weeks, not a probability.
+3. Plain Python rules compare the forecast plus a safety buffer with the inventory and decide: stockout risk, overstock risk, or balanced.
+4. The decision picks which instructions go to Claude, which writes the memo.
+
+Training happens separately in train.py; the app only loads the saved model, as the assignment requires.</aside>
+</section>

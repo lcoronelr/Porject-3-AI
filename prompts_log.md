@@ -13,7 +13,8 @@ These go into the presentation notes.
 
 **Prompt 2** (with a screenshot of idea 4, "Retail demand planner", from the planning chat)
 
-> this is our problem and this is our dataset:
+> this is our problem and this is our datasetthis is our problem and this is our dataset: 
+>
 > https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting
 
 *What the agent did:* set up a Python environment, wrote the training script (`train.py`), the shared feature code (`features.py`), the decision rules (`rules.py`) and the Streamlit app (`app.py`).
@@ -198,8 +199,34 @@ These go into the presentation notes.
 
 *What the agent did:* committed the prompt fix, refusal fallback, updated notes and logs, and pushed them to `main`.
 
+**Prompt 29**
+
+> once that's done, open the locally hosted application in Chrome and output the slides as a .PDF and the notes as a .PDF.
+>
+> I will then have GPT Astra 6.2 check over everything and output changes that remain on any front.
+>
+> then I'll come back to you with next steps and action items for this.
+
+*What the agent did:* opened the running app in Chrome, rendered the current slides to a PDF, and exported the Word notes to PDF, saving both in `presentation/`.
+
+**Prompt 30** (sent while the agent was working)
+
+> give me the prompt, too
+
+*What the agent did:* wrote a review prompt for another AI model to check the slides, notes and code against the assignment and rubric. Its exact text is in `evidence/review_prompt_gpt_astra.txt`; GPT Astra 6.2's reply is not in our files.
+
+**Prompt 31** (pasted into the agent)
+
+> The submission-revision instruction beginning "Prepare our BUS 3015 Project 3, “Retail Demand Planner,” for submission." Full verbatim text: `evidence/prompt_31_submission_instruction.txt`.
+
+*What the agent did:* moved the app's range to a validation-based ±10% rule of thumb, scoped markdowns to the whole store in the prompt, rebuilt the model-selection slide, recovered every prompt and the benchmark memos from the session log, recorded a new live run for slide 11, added tests, and regenerated the slides PDF and Word notes.
+
+Not reproduced: the November 17–23 planning chat (claude.ai), whose transcript we don't have; its decisions are in the handoff brief `project-3-brief.md` attached to Prompt 1.
+
 ---
 
 ## Prompts the app sends to the LLM
 
 These are built in `rules.py`. The system prompt is fixed; the user prompt is filled in from the model's forecast and the rule-layer decision, and its final "Task" line changes with the tier (stockout risk / overstock risk / balanced). The app shows the exact prompt sent under "What was sent to the LLM".
+
+Versions: (1) benchmark, commits `f333e92`–`cc619b2`, used for the 12 comparison memos; (2) 2026-11-29 16:04 UTC, adds the "internal systems" line, used for the Opus re-test and the earlier demo screenshot; (3) the submission version, which labels markdowns as a whole-store total and the range as a rule of thumb, used for the slide-11 run in `evidence/live_run_2026-11-29.md`. The presentation notes (section 3c) print all three.

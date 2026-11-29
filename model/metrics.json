@@ -25,7 +25,13 @@
       "2012-10-26"
     ],
     "train_rows": 185444,
-    "test_rows": 74389
+    "test_rows": 74389,
+    "validation": [
+      "2012-02-03",
+      "2012-04-27"
+    ],
+    "train_only_rows": 148123,
+    "validation_rows": 37321
   },
   "validation": {
     "Linear regression": {
@@ -61,6 +67,7 @@
       "WMAE": 1761.6456851905732
     }
   },
-  "median_pct_error": 0.08827294113119263,
+  "band_pct_error": 0.10250227121440106,
+  "test_median_pct_error": 0.08827294113119263,
   "mean_weekly_sales_test": 16375.955795614944
 }

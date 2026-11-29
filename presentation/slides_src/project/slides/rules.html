@@ -1,0 +1,20 @@
+<section id="rules">
+<p class="eyebrow">03 · From forecast to decision</p>
+<h2>Simple rules turn the forecast into one of three decisions</h2>
+<table style="margin-top:56px">
+<tr><th style="width:24%">Decision</th><th style="width:34%">When</th><th style="width:42%">What the memo asks the manager to do</th></tr>
+<tr><td>Stockout risk</td><td>Inventory is below the forecast plus safety stock</td><td>Order the gap now; expedite or transfer from a nearby store</td></tr>
+<tr><td>Overstock risk</td><td>Inventory is more than 1.5 × that target</td><td>Pause incoming orders; mark down or transfer the excess</td></tr>
+<tr><td>Balanced</td><td>In between</td><td>Keep the normal schedule; note what to watch this week</td></tr>
+</table>
+<p class="small" style="margin-top:40px">Also flagged: holiday weeks, and forecasts more than 25% above or below the last four weeks’ average.</p>
+<p class="small" style="margin-top:16px">The 15% buffer and the 1.5× line are policy settings we chose, not learned. “Stockout risk” is a warning, not an observed stockout.</p>
+<div class="foot"><p>BUS 3015 · Retail Demand Planner</p><p class="pg"></p></div>
+<aside>This is the rule-based layer the assignment encourages. It is plain Python, so it is predictable and easy to audit.
+
+Stock target = forecast × (1 + safety stock %). The manager sets the safety stock with a slider; 15% is our default, a policy choice that also leans against the model’s tendency to forecast low. All amounts are dollars at retail value, because the dataset has sales dollars, not units.
+
+Worked example from the app: Store 1, department 1, week of November 2, 2012, the first week after our sales data end. Forecast $37,867; with 15% safety stock the target is $43,547. With $24,100 on hand, that is a stockout risk, and the suggested order is $19,447. The forecast is 57% above the last four weeks’ average, so the app flags a demand spike. The same department did something similar a year earlier: the week of November 4, 2011 was 61% above its previous four-week average. We have no sales for November 2012, so we can’t say whether this forecast was right.
+
+Before acting, a manager still checks orders already on the way, supplier lead time, and which items and units the dollars should buy.</aside>
+</section>

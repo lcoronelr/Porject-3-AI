@@ -2,6 +2,14 @@
 
 The API key is read from a local .env file (ANTHROPIC_API_KEY=...), never
 written in the code.
+
+Each run makes one logical request to claude-opus-5-5. Two things can add work behind it:
+- The Anthropic SDK retries automatically (default max_retries=2) on connection errors,
+  timeouts, 429 and 5xx responses, so one click can send up to three HTTP requests.
+- With the server-side fallback beta, if Opus 5.5's safety classifier declines (a refusal),
+  the API re-runs the same request on Anthropic's recommended fallback model inside the
+  same call. A refusal with no fallback, or any other failure, raises an error; the app then
+  still shows the forecast and decision without a memo.
 """
 import os
 
@@ -17,7 +25,7 @@ class LLMNotConfigured(Exception):
 
 
 def generate_memo(system_prompt, user_prompt):
-    """Send the rule layer's prompt to Claude and return the memo text."""
+    """Send the rule layer's prompt to Claude; return (memo text, model that wrote it)."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise LLMNotConfigured(
             "No API key found. Create a file named .env next to app.py containing "
@@ -49,4 +57,4 @@ def generate_memo(system_prompt, user_prompt):
     text = "".join(block.text for block in response.content if block.type == "text").strip()
     if not text:
         raise RuntimeError("Claude returned an empty response.")
-    return text
+    return text, response.model   # response.model names the fallback model if one was used

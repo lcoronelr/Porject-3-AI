@@ -1,0 +1,22 @@
+<section id="agent">
+<p class="eyebrow">04 · Working with the coding agent</p>
+<h2>Four times we checked the agent’s work</h2>
+<div class="grid2">
+<div class="card" style="--i:0"><h3>Dates: 05/02/2010 means 5 February</h3><p class="body">We forced day/month/year, then checked: 05/02/2010 is Friday, Feb 5, and every date is a Friday, 7 days apart.</p></div>
+<div class="card" style="--i:1"><h3>The test set favored the other model</h3><p class="body">Linear regression edged out the network on test. We kept the validation winner, because choosing by test results would leak.</p></div>
+<div class="card" style="--i:2"><h3>A +57% forecast looked like a bug</h3><p class="body">The same week in 2011 was 61% above its prior four weeks. The pattern is real; whether the 2012 forecast was right is unknown.</p></div>
+<div class="card" style="--i:3"><h3>The first install failed</h3><p class="body">Windows’ path-length limit broke the Python environment. The agent read the error, moved it, and confirmed the packages loaded.</p></div>
+</div>
+<div class="foot"><p>Coding agent: Claude Code (Anthropic, 2026a)</p><p class="pg"></p></div>
+<aside>We built the app with Claude Code, an AI coding agent. We logged every prompt we gave it (in our notes) and every moment we doubted its work, with how we checked it.
+
+Dates: read month-first, 253,414 of the 421,570 sales rows would not parse at all, and the rest would land on scattered weekdays. A row count can’t prove the dates are right, so we checked that 05/02/2010 parses as Friday, February 5, 2010 and that every date in both files is a Friday exactly 7 days after the one before: 143 sales weeks (to Oct 26, 2012) and 182 weeks of store conditions (to Jul 26, 2013).
+
+The +57% forecast: it compares the Nov 2, 2012 forecast ($37,867) with the average of the four weeks before ($24,061). A year earlier, the week of Nov 4, 2011 sold $39,886: 61% above its own four-week average, and 26% above the week before ($31,580). That week is also the model’s “same week last year” input. So the forecast follows a real pattern in the history. Our sales data end Oct 26, 2012, so whether it was right is unknown. The app now flags spikes for the manager to judge.
+
+The general lesson: the agent wrote working code quickly, but “runs without errors” is not the same as “correct”. The date-format issue would never have produced an error, just wrong answers.
+
+Other checks we made: splitting by time, not at random; making sure lag features never include the week being predicted; comparing against naive guesses rather than trusting a high R²; and testing all the code on made-up data first, without reporting any of those numbers.
+
+[Add your own team’s experience here: a moment one of us disagreed with the agent, or a suggestion we rejected.]</aside>
+</section>

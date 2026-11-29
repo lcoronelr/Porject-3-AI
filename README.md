@@ -19,6 +19,9 @@ store history      next week's sales ($)       rules: stockout / overstock /    
 | `app.py` | The Streamlit app. Loads the saved model; never retrains. |
 | `prompts_log.md` | Every prompt given to the AI coding agent (for the presentation notes). |
 | `uncertainties_log.md` | Design decisions and moments where the agent's work needed checking (for the reflection). |
+| `tests/test_pipeline.py` | Checks: decision tiers, model loads without retraining, forecast and decision survive an LLM failure (mocked; no paid calls). |
+| `evidence/` | Recorded runs: the Nov 29 LLM benchmark (recovered), the slide-11 live run, and verbatim prompt texts. |
+| `presentation/` | Submitted slides PDF and Word notes, the slide sources (`slides_src/`) and the builders (`build/`). |
 
 ## Setup (each teammate, once)
 
@@ -40,7 +43,10 @@ store history      next week's sales ($)       rules: stockout / overstock /    
 ```powershell
 .\.venv\Scripts\python.exe train.py          # only if model/ is missing or out of date
 .\.venv\Scripts\streamlit.exe run app.py     # opens the app in your browser
+.\.venv\Scripts\python.exe -m unittest -v    # checks (needs data/ and model/)
 ```
+
+The app's "rough range" is the forecast ± the chosen model's median percentage miss on the validation weeks (`band_pct_error` in `model/metrics.json`, 10.25%). It is a rule of thumb, not a confidence interval. The test-week median miss (8.8%) is reported but not used by the app.
 
 ## Dataset
 

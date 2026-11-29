@@ -5,8 +5,11 @@ Outputs:   model/sales_model.joblib, model/metrics.json, model/*.png
 
 Split is by time, never random:
   train       -> earliest weeks
-  validation  -> next 13 weeks (used only to choose between models)
+  validation  -> next 13 weeks (used to choose between models and to set the app's error band)
   test        -> final 26 weeks (reported metrics; never used for any choice)
+
+The neural network's own early stopping holds out a random 10% of whatever rows it is
+fit on (scored by R^2); that is separate from the chronological validation weeks above.
 """
 import json
 
@@ -54,6 +57,17 @@ def score(y_true, y_pred, is_holiday):
     }
 
 
+def median_pct_error(y_true, y_pred, floor=1000):
+    """Median of |actual - forecast| / |actual| over department-weeks with |actual| >= $1,000.
+
+    Weeks with zero, near-zero or negative sales (returns) make a percentage meaningless,
+    so rows with |actual| below the floor are left out. This is a rule-of-thumb size of a
+    typical miss, not a confidence interval.
+    """
+    big = np.abs(y_true) >= floor
+    return float(np.median(np.abs(y_true[big] - y_pred[big]) / np.abs(y_true[big])))
+
+
 def main():
     sales, context, stores = load_raw(DATA_DIR)
     df = build_features(sales, context, stores)
@@ -79,6 +93,12 @@ def main():
         print(f"  validation  {name:18s} {val_scores[name]}")
     best = min(val_scores, key=lambda n: val_scores[n]["MAE"])
     print(f"Chosen on validation MAE: {best}")
+    # Operational error band for the app, set before the test weeks are touched: the chosen
+    # model (fit on train only) and its median percentage miss on the validation weeks.
+    val_model = [m for n, m in make_models().items() if n == best][0]
+    val_model.fit(train[FEATURES], train[TARGET])
+    band_pct_error = median_pct_error(val[TARGET].values, val_model.predict(val[FEATURES]))
+    print(f"Validation median % miss (app's rule-of-thumb band): {band_pct_error:.2%}")
 
     # 2) Refit every model on train+validation, then score once on the test weeks.
     fit_rows = df[df["Date"] < test_start]
@@ -98,9 +118,8 @@ def main():
     model = fitted[best]
     pred = model.predict(test[FEATURES])
     actual = test[TARGET].values
-    # Typical percentage miss, on series big enough for a percentage to mean something.
-    big = np.abs(actual) >= 1000
-    median_pct_error = float(np.median(np.abs(actual[big] - pred[big]) / np.abs(actual[big])))
+    # Retrospective test result only: never used to build the app's forward-looking range.
+    test_median_pct_error = median_pct_error(actual, pred)
 
     MODEL_DIR.mkdir(exist_ok=True)
     joblib.dump(model, MODEL_DIR / "sales_model.joblib")
@@ -111,10 +130,15 @@ def main():
             "train": [str(fit_rows["Date"].min().date()), str(fit_rows["Date"].max().date())],
             "test": [str(test["Date"].min().date()), str(test["Date"].max().date())],
             "train_rows": int(len(fit_rows)), "test_rows": int(len(test)),
+            "validation": [str(val["Date"].min().date()), str(val["Date"].max().date())],
+            "train_only_rows": int(len(train)), "validation_rows": int(len(val)),
         },
         "validation": val_scores,
         "test": test_scores,
-        "median_pct_error": median_pct_error,
+        # App's rule-of-thumb range: chosen model fit on train only, median % miss on validation weeks.
+        "band_pct_error": band_pct_error,
+        # Retrospective: final model's median % miss on the test weeks (reported, not used by the app).
+        "test_median_pct_error": test_median_pct_error,
         "mean_weekly_sales_test": float(actual.mean()),
     }
     (MODEL_DIR / "metrics.json").write_text(json.dumps(metrics, indent=2))
@@ -134,12 +158,13 @@ def main():
     fig, ax = plt.subplots(figsize=(9, 4))
     ax.plot(weekly.index, weekly[TARGET], label="Actual")
     ax.plot(weekly.index, weekly["pred"], label="Predicted", linestyle="--")
-    ax.set_ylabel("Total weekly sales, all stores ($M)")
-    ax.set_title("Chain-wide sales, test weeks")
+    ax.set_ylabel("Weekly sales, forecast-eligible dept-weeks ($M)")
+    ax.set_title("All 45 stores, test weeks (same rows for actual and forecast)")
     ax.legend()
     fig.tight_layout()
     fig.savefig(MODEL_DIR / "weekly_total.png", dpi=150)
-    print(f"Saved {MODEL_DIR / 'sales_model.joblib'}; typical miss {median_pct_error:.1%}")
+    print(f"Saved {MODEL_DIR / 'sales_model.joblib'}; band {band_pct_error:.1%} (validation), "
+          f"test median miss {test_median_pct_error:.1%}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,23 @@
+<section id="limits">
+<p class="eyebrow">04 · Limitations</p>
+<h2>Where the forecast can mislead</h2>
+<div class="grid3">
+<div class="card" style="--i:0"><h3>It leans low</h3><p class="body">Under-forecast 63% of department-weeks; the chain total ran 2% low.</p></div>
+<div class="card" style="--i:1"><h3>No July 4 flag</h3><p class="body">Missed that week by $3.4M chain-wide.</p></div>
+<div class="card" style="--i:2"><h3>Holidays are harder</h3><p class="body">Labor Day week: $1,921 error vs. $1,460. No Thanksgiving or Christmas in our test.</p></div>
+<div class="card" style="--i:3"><h3>Hindsight inputs</h3><p class="body">Trained on each week’s actual weather, fuel price and CPI.</p></div>
+<div class="card" style="--i:4"><h3>No inventory data</h3><p class="body">Stock is typed in, in retail dollars, not units.</p></div>
+<div class="card" style="--i:5"><h3>Narrow data</h3><p class="body">One chain, 2010–2012; needs a year of history.</p></div>
+</div>
+<div class="foot"><p>BUS 3015 · Retail Demand Planner</p><p class="pg"></p></div>
+<aside>When might the app be wrong?
+
+1. It under-forecasts more often than it over-forecasts, so its errors lean toward under-ordering. The safety buffer leans against that, but we did not measure how well it works; correcting the bias in the model would be better.
+2. The data flags only Super Bowl, Labor Day, Thanksgiving and Christmas. The model sees the season through week of year and last year’s sales, but it had no explicit July 4 signal and missed that week by $3.4 million chain-wide. Local events are invisible. Temperature is an input, but weather surprises beyond it are not.
+3. Our holiday evidence is one week: Labor Day 2012 had a $1,921 average miss vs. $1,460 in other test weeks. The test months contain no Thanksgiving or Christmas, so we make no claim about the busiest season.
+4. We trained and tested with each week’s recorded temperature, fuel price, CPI and unemployment. Live, those would be forecasts or the last published figure, so accuracy could be lower. Markdowns and holidays are planned ahead, so they are realistic inputs.
+5. The dataset has no stock levels, so the decision depends on a number the manager types in, in dollars at retail value.
+6. One anonymized chain from 2010–2012, and a department needs last week’s and last year’s sales; the app says so instead of guessing.
+
+The ±10% range is a rule of thumb, the median miss on validation weeks. About half of past misses were bigger.</aside>
+</section>

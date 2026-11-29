@@ -1,0 +1,25 @@
+<section id="llm" class="alt">
+<p class="eyebrow">03 · The LLM step</p>
+<h2>The rules do the math; Claude only writes the memo</h2>
+<div style="display:flex; gap:64px; margin-top:56px">
+<div class="prompt" style="width:900px">
+<p class="hl">What the app sends (excerpt, real run)</p>
+<p>Model forecast: $37,867 (rule-of-thumb range $33,986 to $41,749; not a probability)</p>
+<p>Inventory on hand: $24,100 (0.6 weeks of cover)</p>
+<p>Stock target (forecast plus 15% safety stock): $43,547</p>
+<p>Planned markdowns, whole store: $18,342</p>
+<p>Decision: <span class="hl">STOCKOUT RISK</span> · Recommended order: $19,447</p>
+<p>Task: urgent reorder memo with one fallback</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:40px">
+<div><h3>Python computes every number</h3><p class="small">Claude may use only the figures given, and each decision sends its own instructions.</p></div>
+<div><h3>One request per run</h3><p class="small">If the call fails, the forecast and decision still show.</p></div>
+</div>
+</div>
+<div class="foot"><p>LLM: Claude Opus 5.5 (Anthropic, 2026b)</p><p class="pg"></p></div>
+<aside>This is the LLM integration requirement: one API call that uses the model’s prediction to produce a business output.
+
+Design choice: we don’t ask the LLM to decide or calculate anything. Language models can make arithmetic mistakes or invent details, so the rules compute the range, stock target, decision and order amount, and the LLM turns them into a memo. The system prompt also sets the format (subject, two-sentence summary, 3–4 actions, one sentence on uncertainty, under 180 words), says the range is a rule of thumb rather than a probability, and says the markdowns are a whole-store total that may not cover this department.
+
+Settings: claude-opus-5-5, low effort, one logical request per click. The Anthropic SDK can retry a failed connection, a rate limit or a server error up to two more times, and a server-side fallback re-runs the request on another model only if Opus declines it for safety reasons. The app shows which model wrote the memo. The key lives in a local .env file, and the app shows the exact prompt it sent.</aside>
+</section>

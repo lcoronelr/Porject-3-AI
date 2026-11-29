@@ -1,0 +1,30 @@
+<section id="method" class="alt">
+<p class="eyebrow">02 · The model</p>
+<h2>We predict next week’s sales, and test on six months the model never saw</h2>
+<div style="display:flex; gap:8px; margin-top:56px">
+<div style="width:596px; background:#D3CBBA; border-radius:8px; padding:16px 20px"><p class="small" style="color:#14262B; font-weight:600">Feb 2010 – Jan 2011: history only</p><p class="small">for “same week last year”</p></div>
+<div style="width:596px; background:#2366A8; border-radius:8px; padding:16px 20px"><p class="small" style="color:#F5F2EA; font-weight:600">Train</p><p class="small" style="color:#F5F2EA">Feb 2011 – Jan 2012</p></div>
+<div style="width:149px; background:#14262B; border-radius:8px; padding:16px 16px"><p class="small" style="color:#F5F2EA; font-weight:600">Validate</p><p class="small" style="color:#C9D6D3">Feb–Apr</p></div>
+<div style="width:298px; background:#C2611F; border-radius:8px; padding:16px 20px"><p class="small" style="color:#F5F2EA; font-weight:600">Test</p><p class="small" style="color:#F5F2EA">May – Oct 2012</p></div>
+</div>
+<div style="display:flex; gap:64px; margin-top:56px">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<h3>13 inputs per department-week</h3>
+<p class="small">Sales last week, two weeks ago, the 4-week average, and the same week last year · holiday · temperature · fuel price · markdowns · CPI · unemployment · store size and type · week of year</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<h3>Two methods from class, compared</h3>
+<p class="small">Linear regression, and a neural network with two hidden layers (64 and 32 units), both in scikit-learn (Pedregosa et al., 2011). The one with lower validation error is kept, refit on all weeks before May 2012, then scored once on the test months.</p>
+</div>
+</div>
+<div class="foot"><p>BUS 3015 · Retail Demand Planner</p><p class="pg"></p></div>
+<aside>Prediction target: next week’s sales, in dollars, for one store department. That is a regression problem, so we measure error in dollars (MAE) and R².
+
+Why split by time and not at random: a random split would let the model learn from weeks after the ones it is tested on, which flatters the score. We train on the past and test on the future.
+
+Every lag is looked up by date within the same store and department, and the 4-week average uses only the four weeks before the target week. The test is a rolling one-week-ahead check: each forecast uses the actual sales of the week before, as a manager would have after each week closes. The model itself is not refit during the test.
+
+One honest caveat: for the target week we used the conditions recorded that week (temperature, fuel price, CPI, unemployment). A real forecast would need predicted weather and the latest published CPI, so live accuracy could be somewhat worse.
+
+The network’s built-in early stopping holds back a random 10% of its training rows; that is separate from the Feb–Apr 2012 validation months we used to choose the model. Training on about 185,000 rows takes under two minutes.</aside>
+</section>
