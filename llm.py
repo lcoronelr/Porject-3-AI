@@ -24,12 +24,16 @@ def generate_memo(system_prompt, user_prompt):
             "ANTHROPIC_API_KEY=your-key, then restart the app.")
     client = anthropic.Anthropic()
     try:
-        response = client.messages.create(
+        response = client.beta.messages.create(
             model=MODEL,
             max_tokens=16000,
             output_config={"effort": "low"},   # a short memo does not need deep reasoning
             system=system_prompt,
             messages=[{"role": "user", "content": user_prompt}],
+            # If Claude's safety checks decline the request, the API retries it on a
+            # suitable fallback model inside the same call instead of returning nothing.
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
         )
     except anthropic.AuthenticationError:
         raise RuntimeError("The API key in .env was rejected. Check it is correct and active.")

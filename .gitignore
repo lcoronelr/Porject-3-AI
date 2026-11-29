@@ -8,3 +8,6 @@ data/*.csv
 __pycache__/
 *.pyc
 .venv/
+
+# Local tool settings (machine-specific paths)
+.claude/

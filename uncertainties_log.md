@@ -75,3 +75,20 @@ Moments where the coding agent's code or advice needed checking, and how each wa
 18. **Teammates' installs could break the saved model.**
     A model saved with one scikit-learn version may not load, or may behave differently, under another.
     *Resolution:* `requirements.txt` pins the exact versions used for training.
+
+## 2026-11-29
+
+19. **The cost estimate on the slides was a guess until the first real call.**
+    Before an API key existed, the slides said a memo cost "under a cent".
+    *Resolution:* real calls measured about 1¢ and 4 seconds per memo on Opus 5.5 (about 450 input and 390 output tokens). The slides and notes now use the measured figure.
+
+20. **Which LLM to use was tested, not assumed.**
+    The same three prompts went to Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2. Every memo's numbers were checked against the rules' output: all four models were fully accurate, and cost per memo ranged from $0.0005 (Haiku) to $0.019 (Fable).
+    *Resolution:* Opus 5.5 for the demo (most polished); Haiku 5.5 noted as the cost-effective choice at chain scale (about $74 a year vs. $1,487). Caveat: three memos per model is a small sample.
+
+21. **Test memos leaked internal jargon.**
+    Two test memos (Haiku and Opus) told the manager what "the rule layer" decided, which means nothing to a store manager.
+    *Resolution:* one line added to the system prompt ("Do not mention internal systems such as the model or the rule layer"). A re-test of all three decisions on Opus 5.5 showed no jargon, correct numbers, and 161–176 words each.
+
+22. **A refusal would have left the manager with no memo.**
+    *Resolution:* the API call now sets a server-side fallback, so if Claude's safety checks ever decline a request, it is retried on a suitable fallback model in the same call. The app already showed the forecast and decision even if the memo failed.

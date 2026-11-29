@@ -66,6 +66,138 @@ These go into the presentation notes.
 
 *What the agent did:* wrote `presentation/Presentation_Notes.docx`: talking points for each slide, a technical appendix, every prompt (to the agent and from the app to the LLM), the dataset link, and references. It checked the file by exporting it to PDF through Word.
 
+**Prompt 10** (asked about "Commit and push the notes and prompt log to the team repo?")
+
+> do you mean push the presentation notes and slide or something else?
+
+*What the agent did:* explained that the push covers the Word notes and the prompt log; the slides live as a shared deck, and a PDF of them can be added to the repo once final.
+
+**Prompt 11**
+
+> push them
+
+*What the agent did:* committed the notes and prompt log and pushed them to `main`.
+
+## 2026-11-27
+
+**Prompt 12**
+
+> explain to me what the code actually does
+
+*What the agent did:* walked through each file and followed one button click from input to memo.
+
+**Prompt 13** (with screenshots of the Canvas assignment page)
+
+> i want to make sure we've covered anything and i'm aware of outstanding action items:
+>
+> 1. do i need an API key? if so, how much money should i expect it to be?
+> 2. has the code actually be run or not yet? do i need the API key to do it?
+> 3. i know i need to review the slides and the presentation notes.
+>
+> I have included everything else that is in the assignment that Professor Hu mentioned. please let me know if there is anything else i'm missing.
+
+*What the agent did:* checked the assignment against what was built and listed the remaining action items.
+
+**Prompt 14** (answering "Once your key is in .env, shall I run the app end to end and add the screenshot?")
+
+> Yes, once it's in
+
+*What the agent did:* checked whether the key file existed yet (without reading the key) and explained how to set it up.
+
+**Prompt 15**
+
+> does he specify which model API key we are to use (OpenAI vs. Anthropic vs. DeepSeek vs. another model)? could i get away with using DeepSeek or a free, open-source model?
+
+*What the agent did:* confirmed the assignment names no provider and compared the alternatives on cost, privacy and effort to switch.
+
+**Prompt 16**
+
+> recall my BirthdayQuest project (now Gift Formula) - what is the model do we use for the "core" level game generation? can we use whatever that API key is for this because i am pretty sure it is free.
+
+*What the agent did:* checked another of the user's projects (without reading any key values) and found it uses the paid Claude API, and that no key is stored on this computer for it.
+
+## 2026-11-29
+
+**Prompt 17**
+
+> can you give me the link to the Claude API credits spot?
+
+*What the agent did:* gave the links to the Claude Console billing and API key pages.
+
+**Prompt 18**
+
+> when i linked my Claude account, it said that because I have the Claude $100 Max plan, it includes $100 of free API credits per month, so we can use those. See if its working now
+
+*What the agent did:* checked for credentials on this computer (none found yet) and explained the one remaining step: creating a key and saving it in `.env`.
+
+**Prompt 19** (with a screenshot of the Console's "identity federation" pop-up)
+
+> i just want to create one, what does this mean?
+
+*What the agent did:* explained that identity federation is for apps running on cloud servers, and that a local app like ours should use "Continue with an API key".
+
+**Prompt 20**
+
+> where do i paste it?
+
+*What the agent did:* created an empty `.env` from the template and opened it in Notepad for the user to paste the key into.
+
+**Prompt 21**
+
+> It's in
+
+*What the agent did:* started checking the key and making a test call; the user stopped it partway.
+
+**Prompt 22** (sent while the agent was stopped)
+
+> wait, check again
+
+*What the agent did:* confirmed the key's format without printing it, made a one-word test call (success), then ran the real forecast → rules → Claude pipeline for all three decisions and checked every memo's numbers against the rules.
+
+**Prompt 23** (sent while the agent was working)
+
+> when you finish with that, can you help me decide what model to run this on? I would use a new model for this, so it's Haiku 5.5, Sonnet 5.5, Opus 5.5, or Fable 5.2.
+>
+> I want your input on this, as I know we need to consider API credits too
+
+*What the agent did:* ran the same three memo prompts on all four models, compared accuracy, length, speed and cost, and recommended one.
+
+**Prompt 24**
+
+> is there a meaningful difference in output quality or no?
+
+*What the agent did:* compared the twelve memos side by side for accuracy, judgment, tone and format slips.
+
+**Prompt 25**
+
+> can we do the following:
+>
+> * use Opus 5.5 for the class demo to show off the polished version
+> * if necessary, show a breakdown in the slides of the cost of this under different models (Fable 5.2 vs. Opus 5.5 vs. Sonnet 5.5 vs. Haiku 5.5) on a per week and per year basis (the same breakdown you showed me above)
+
+*What the agent did:* kept Opus 5.5, added a no-jargon line to the system prompt and a server-side refusal fallback, re-tested all three decisions, added a "Choosing the LLM" slide with per-memo, weekly and yearly costs, corrected the slide's cost line to the measured ~1¢, and updated the notes.
+
+**Prompt 26** (with a screenshot of the app before a run)
+
+> 1. screenshot included
+> 2. i can update the slides
+> 3. why did you build an actual app though? was that a requirement or a decision you made?
+
+*What the agent did:* noted the screenshot shows the app before clicking Run, and explained that an interactive app is a stated requirement while Streamlit was a design choice among the allowed formats.
+
+**Prompt 27** (with a screenshot of the app after a full run)
+
+> 1. new screenshot
+> 2. ok perfect, just wanted to check
+
+*What the agent did:* put the new, sharper screenshot on the demo slide.
+
+**Prompt 28** (answering "Push the code fix, notes and logs to the team repo?")
+
+> Yes, push them
+
+*What the agent did:* committed the prompt fix, refusal fallback, updated notes and logs, and pushed them to `main`.
+
 ---
 
 ## Prompts the app sends to the LLM
