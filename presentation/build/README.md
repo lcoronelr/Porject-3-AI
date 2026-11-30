@@ -5,7 +5,7 @@
 deck uses (`images/<blob id>.png`). To print the PDF:
 
 ```powershell
-python presentation\build\build_deck_pdf.py <folder holding project/> c90d4d4ddf9a266e382ce20333d67579=presentation\slides_src\images\c90d4d4ddf9a266e382ce20333d67579.png
+python presentation\build\build_deck_pdf.py <folder holding project/> b553404215b848a78e4224b19373a7e4=presentation\slides_src\images\b553404215b848a78e4224b19373a7e4.png
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=presentation\Retail_Demand_Planner_Slides.pdf <folder>\export.html
 ```
 

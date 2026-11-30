@@ -77,13 +77,15 @@ function table(widths, rows, { keep = false, size } = {}) {
 }
 
 const slide = (n, title, points) => [H2(`Slide ${n}. ${title}`), ...points.map((p) => (typeof p === "string" ? B(p) : p))];
-const shot = fs.readFileSync(path.join(REPO, "evidence", "live_run_2026-11-29_app.png"));
+const shot = fs.readFileSync(path.join(REPO, "evidence", "live_run_2026-11-30_app.png"));
 
 // --- verbatim records ---
-const liveRun = EV("live_run_2026-11-29.md");
+const liveRun = EV("live_run_2026-11-30.md");
 const section = (md, head) => md.split(`## ${head}`)[1].split("\n## ")[0].trim();
-const liveMemo = section(liveRun, "Memo (173 words)");
-const liveSystem = section(liveRun, "System prompt sent");
+const memoHead = liveRun.match(/## (Memo \((\d+) words\))/);
+const liveMemo = section(liveRun, memoHead[1]);
+const memoWords = memoHead[2];
+const liveSystem = section(liveRun, "System prompt sent").split("\n\n").pop();
 const liveUser = section(liveRun, "User prompt sent");
 const reviewPrompt = EV("review_prompt_gpt_astra.txt").trim();
 const instruction31 = EV("prompt_31_submission_instruction.txt").trim();
@@ -176,13 +178,14 @@ const children = [
     "Costs are projected API charges only, from the token counts the API reported and the published prices (Anthropic, n.d.). Full calculation in appendix 2.8. With three memos per model, the quality differences may be partly run-to-run variation.",
   ]),
   ...slide(11, "The app (live demo)", [
-    "Everything on the slide comes from one run of the current app on November 29, 2026: Store 1, department 1, week of November 2, 2012, $24,100 on hand, 15% safety stock. The full memo and exact prompt are below.",
+    "Everything on the slide comes from one run of the current app on November 30, 2026, after Luis’s interface update: Store 1, department 1, week of November 2, 2012, $24,100 on hand, 15% safety stock. The full memo and exact prompt are below.",
     "**Demo path (about one minute):** pick Store 1, department 1; the week defaults to November 2, 2012. Click “Run forecast and draft memo”. Read the forecast, the rough range and the decision banner, then the memo’s subject and first action, then open “What was sent to the LLM”.",
     "**Optional if time allows:** set inventory to 120,000 and run again; the decision flips to overstock and the memo turns calm.",
     "**If the network fails:** the forecast and decision still appear without the memo, and slide 11 shows the full run.",
-    new Paragraph({ children: [new ImageRun({ type: "png", data: shot, transformation: { width: 600, height: 277 } })], spacing: { before: 80, after: 60 } }),
-    Note("Screenshot of the run above (evidence/live_run_2026-11-29_app.png). Values: forecast $37,867; rough range $33,986–$41,749; 0.6 weeks of cover; stockout risk; suggested order $19,447."),
-    P("**The memo from that run (verbatim, 173 words):**", { keepNext: true }),
+    new Paragraph({ children: [new ImageRun({ type: "png", data: shot, transformation: { width: 560, height: Math.round(560 * shot.readUInt32BE(20) / shot.readUInt32BE(16)) } })], spacing: { before: 80, after: 60 } }),
+    Note("Screenshot of the run above (evidence/live_run_2026-11-30_app.png). Values: forecast $37,867; rough range $33,986–$41,749; 0.6 weeks of cover; stockout risk; suggested order $19,447."),
+    P(`**The memo from that run (verbatim, ${memoWords} words):**`, { keepNext: true }),
+    Note("The memo’s wording changes from run to run; the forecast, range, decision and order do not. The November 29 run with the earlier interface is kept in evidence/live_run_2026-11-29.md."),
     ...QL(liveMemo),
   ]),
   ...slide(12, "Limitations", [
@@ -196,7 +199,7 @@ const children = [
   ]),
   ...slide(13, "Safety, privacy and ethics", [
     "**Automation bias:** a confident memo is easy to follow without checking. The app only recommends; a person places the order, and the numbers are shown beside the memo.",
-    "**LLM additions:** a memo can get every number right and still add a claim we never supplied. In our tests some memos said the $18,342 of markdowns would lift this department’s demand, but that figure is a whole-store total. We now label it in the prompt and the memo asks the manager to check whether the promotion covers the department (the November 29 run does exactly that).",
+    "**LLM additions:** a memo can get every number right and still add a claim we never supplied. In our tests some memos said the $18,342 of markdowns would lift this department’s demand, but that figure is a whole-store total. We now label it in the prompt and the memo asks the manager to check whether the promotion covers the department (the November 29 and 30 runs do exactly that).",
     "**Privacy and confidentiality:** the data are aggregated by store and department, with no customer information. The real issue is business confidentiality: sales data go to an outside AI provider, so a company would need an agreement on retention. API keys stay out of code.",
     "**Uneven errors:** type-C stores were under-forecast in 70% of their department-weeks (average miss $977), type A 64% ($1,734), type B 59% ($1,264); counts in appendix 2.5. Type-C misses are smaller in dollars because those stores sell less, but lean low more often. We did not observe inequity, lost sales or stockouts; the concern is that blind trust would push smaller stores toward under-ordering more often, so errors should be monitored by store group.",
     "**Jobs:** a tool like this shifts the replenishment planner’s work from calculating to reviewing.",
@@ -315,7 +318,7 @@ const children = [
   B("Calculation: mean per memo = (input tokens × input price + output tokens × output price) ÷ 1,000,000 ÷ 3. That mean was rounded as shown, then × 421,570 ÷ 143 = 2,948.04 memos a week (one per department-week, the data’s average), then × 52. Example: Opus (1,362 × $4 + 1,179 × $20) ÷ 1,000,000 ÷ 3 = $0.009676 → rounded $0.0097 → × 2,948.04 = $28.60 a week → × 52 = $1,487 a year. Unrounded, Opus is $28.52 a week and $1,483 a year; the other three agree with or without rounding."),
   B("†Sonnet: the per-memo token line for its stockout memo was lost; its output total (1,127–1,129) follows from the surviving average, and its input is assumed equal to the other models’ 458 tokens for that prompt."),
   B("Not included: retries, fallback attempts, prompt changes after the benchmark, staff time or infrastructure. These are API charges, not total operating cost."),
-  B("Speed: Opus’s “about 4 seconds” is the mean of the three benchmark calls (3.8, 5.0 and 3.7 s, wall clock including network). The revised-prompt re-test took 4.3, 6.0 and 3.9 s. The November 29 slide-11 run was not timed."),
+  B("Speed: Opus’s “about 4 seconds” is the mean of the three benchmark calls (3.8, 5.0 and 3.7 s, wall clock including network). The revised-prompt re-test took 4.3, 6.0 and 3.9 s. The November 30 slide-11 run took about 5 seconds from click to finished memo (checked once a second)."),
 
   new Paragraph({ children: [new PageBreak()] }),
   H1("3. AI prompts used"),
@@ -350,7 +353,7 @@ const children = [
     ["24", "", ["is there a meaningful difference in output quality or no?"], "Compared the twelve memos side by side."],
     ["25", "", ["can we do the following: ", "", "* use Opus 5.5 for the class demo to show off the polished version", "* if necessary, show a breakdown in the slides of the cost of this under different models (Fable 5.2 vs. Opus 5.5 vs. Sonnet 5.5 vs. Haiku 5.5) on a per week and per year basis (the same breakdown you showed me above)"], "Kept Opus 5.5, added the no-jargon line to the system prompt and the server-side refusal fallback, re-tested on Opus, added the model-cost slide."],
     ["26", "With a screenshot of the app before a run", ["1. screenshot included", "2. i can update the slides", "3. why did you build an actual app though? was that a requirement or a decision you made?"], "Explained an interactive app is required; Streamlit was a design choice among the allowed formats."],
-    ["27", "With a screenshot of the app after a full run", ["1. new screenshot", "2. ok perfect, just wanted to check"], "Put that screenshot on the demo slide (since replaced by the November 29 run)."],
+    ["27", "With a screenshot of the app after a full run", ["1. new screenshot", "2. ok perfect, just wanted to check"], "Put that screenshot on the demo slide (since replaced by the November 30 run)."],
     ["28", "Answering “Push the code fix, notes and logs to the team repo?”", ["Yes, push them"], "Committed and pushed the prompt fix, fallback, notes and logs."],
     ["29", "", ["once that's done, open the locally hosted application in Chrome and output the slides as a .PDF and the notes as a .PDF. ", "", "I will then have GPT Astra 6.2 check over everything and output changes that remain on any front. ", "", "then I'll come back to you with next steps and action items for this."], "Opened the app in Chrome and exported both PDFs."],
     ["30", "Sent while working", ["give me the prompt, too"], "Wrote the review prompt in 3b for another AI model."],
@@ -363,6 +366,19 @@ const children = [
   ...QL(instruction31),
   P("*Result:* the revisions described in these notes: validation-based range, store-level markdown wording, model-selection table, recovered prompts and benchmark records, a new live run for slide 11, tests, and regenerated slides and notes.", { spacing: { before: 60, after: 120 } }),
 
+  ...[
+    ["32", "November 29", ["Commit the working tree changes with a sensible message."], "Committed the revisions to main."],
+    ["33", "", ["Push it"], "Pushed the commit to the team repository."],
+    ["34", "", ["can i see the locally hosted version?"], "Started the app locally and gave the address."],
+    ["35", "", ["start the localhost for this build"], "Restarted the app from the pushed commit."],
+    ["36", "November 30, with a screenshot of a group text from a teammate about his interface changes", ["Luis said he went through and made some changes. Please handle whatever i need to do on my end to make sure everything is good"], "Pulled the teammate’s interface commit, re-ran all checks, restarted the app and confirmed the slides and notes still matched."],
+    ["37", "Answering “Re-capture slide 11 and the notes screenshot in the new dark UI?”", ["Yes, re-capture"], "Recorded a new live run in the new interface and updated slide 11 and these notes."],
+  ].flatMap(([n, ctx, lines, did]) => [
+    P(`**Prompt ${n}**${ctx ? ` · ${ctx}` : ""}`, { spacing: { before: 160, after: 60 }, keepNext: true }),
+    ...QS(lines, true),
+    P(`*Result:* ${did}`, { spacing: { before: 60, after: 120 } }),
+  ]),
+
   H2("3b. Prompt given to a review assistant"),
   P("Written by the coding agent after Prompt 30 and given to GPT Astra 6.2 with the slides PDF, notes PDF, assignment PDF and uncertainties_log.md attached. GPT Astra’s reply is not in our records."),
   ...QL(reviewPrompt),
@@ -373,11 +389,11 @@ const children = [
     ["Version", "Dates in use", "What it produced"],
     ["1. Benchmark", "Nov 23 – Nov 29, 16:04 UTC", "The 12 comparison memos (Opus run via memo_test.py; Haiku, Sonnet, Fable via model_compare.py)"],
     ["2. No-jargon revision", "Nov 29, 16:04 UTC until this revision", "Version 1 + “Do not mention internal systems such as the model or the rule layer; write as the analyst.” Produced the 3-memo Opus re-test and the earlier slide-11 screenshot (team’s app run, Nov 29)"],
-    ["3. Current (submission)", "From Nov 29 revision", "Version 2 + store-level markdown and range wording; user template changed as below. Produced the slide-11 run on Nov 29"],
+    ["3. Current (submission)", "From Nov 29 revision", "Version 2 + store-level markdown and range wording; user template changed as below. Produced the Nov 29 run and the slide-11 run on Nov 30 (rules.py unchanged since)"],
   ], { keep: true, size: 19 }),
-  H3("Current system prompt (version 3, as sent in the slide-11 run)"),
+  H3("Current system prompt (version 3; the slide-11 run used this text)"),
   ...QL(liveSystem),
-  H3("Current user prompt (as sent in the slide-11 run)"),
+  H3("Current user prompt (the slide-11 run used this text)"),
   ...QL(liveUser),
   H3("Task instruction for each decision (unchanged in all versions)"),
   P("**Stockout risk**", { keepNext: true }),

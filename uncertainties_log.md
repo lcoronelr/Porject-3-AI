@@ -103,7 +103,7 @@ Moments where the coding agent's code or advice needed checking, and how each wa
 
 24. **A memo can get every number right and still add a claim.**
     The markdown figure is a whole-store total, but test memos said it would lift this department's demand.
-    *Resolution:* the prompt now labels markdowns as a whole-store total and asks the memo to have the manager check whether the promotion covers the department. A live run on 2026-11-29 did exactly that (evidence/live_run_2026-11-29.md).
+    *Resolution:* the prompt now labels markdowns as a whole-store total and asks the memo to have the manager check whether the promotion covers the department. A live run on 2026-11-29 did exactly that (evidence/live_run_2026-11-29.md). A second run on 2026-11-30, after the interface update, did the same (evidence/live_run_2026-11-30.md); that run is the one on slide 11.
 
 25. **Some inputs are known only in hindsight.**
     Training and testing used each target week's recorded temperature, fuel price, CPI and unemployment; a live forecast would have forecasts or last-published values. The early-stopping holdout inside the neural network is a random 10% of training rows, separate from the chronological validation weeks.

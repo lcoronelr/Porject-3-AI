@@ -1,23 +1,25 @@
 <section id="demo">
-<p class="eyebrow">03 · The app (real run, Nov 29, 2026)</p>
+<p class="eyebrow">03 · The app (real run, Nov 30, 2026)</p>
 <h2>One click gives the manager a forecast, an order and a memo</h2>
-<img src="/_blob/c90d4d4ddf9a266e382ce20333d67579" alt="App output from the run: forecast $37,867 for the week of Nov 2, +57% vs. the 4-week average; rough range $33,986 to $41,749; 0.6 weeks of cover with $24,100 on hand" style="width:1664px; height:116px; object-fit:contain; margin-top:36px; border:2px solid #D3CBBA; border-radius:12px; background:#FFFFFF">
-<div style="margin-top:20px; background:#F6E3DA; border-left:8px solid #C2611F; border-radius:8px; padding:18px 28px"><p style="color:#14262B"><b>Stockout risk:</b> suggested order <b>$19,447</b> at retail value (stock target $43,547, $24,100 on hand)</p></div>
-<div class="card" style="margin-top:28px; background:#FBF9F4; gap:14px">
+<img src="/_blob/b553404215b848a78e4224b19373a7e4" alt="App output from the run: forecast $37,867 for the week of Nov 2, +57% vs. the 4-week average; rough range $33,986 to $41,749; 0.6 weeks of cover with $24,100 on hand" style="width:1220px; height:174px; object-fit:contain; margin-top:32px; border-radius:16px; background:#0B0B0D">
+<div style="margin-top:20px; background:#F6E3DA; border-left:8px solid #C2611F; border-radius:8px; padding:16px 28px"><p style="color:#14262B"><b>Stockout risk:</b> suggested order <b>$19,447</b> at retail value (stock target $43,547, $24,100 on hand)</p></div>
+<div class="card" style="margin-top:24px; background:#FBF9F4; gap:12px">
 <p class="tag">Claude’s memo, from the same run</p>
 <p style="font-weight:600; color:#14262B">Subject: Urgent reorder for Department 1, Store 1, week of November 2, 2012</p>
-<p><b>Place or expedite the order now.</b> Please order $19,447 at retail value before the week starts.</p>
-<p><b>Check the promotion.</b> Planned markdowns of $18,342 are a whole-store total. Please confirm whether they cover this department.</p>
+<p>“Please place or expedite the $19,447 order before the week starts.”</p>
+<p>“Check whether this week’s planned markdowns of $18,342 cover this department.”</p>
 </div>
 <div class="foot"><p>Built with Streamlit (Streamlit, 2026); memo by Claude Opus 5.5</p><p class="pg"></p></div>
-<aside>Everything on this slide comes from one run of the current app on November 29 (Store 1, department 1, week of November 2, 2012, $24,100 on hand, 15% safety stock). The full memo and the exact prompt are in our notes.
+<aside>Everything on this slide comes from one run of the current app on November 30 (Store 1, department 1, week of November 2, 2012, $24,100 on hand, 15% safety stock). The full memo and the exact prompt are in our notes. The memo also explains why: the $18,342 is a whole-store total, so it did not count on it lifting this department’s sales.
 
 Live demo, about one minute:
 1. Store 1, department 1; the week defaults to Nov 2, 2012, the first week after the data end.
 2. Point out the inputs: holiday, temperature, fuel price, whole-store markdowns, inventory and safety stock.
 3. Click “Run forecast and draft memo”. Read the forecast, the rough range and the decision banner.
-4. Read the memo’s subject and first action, then open “What was sent to the LLM”.
+4. Read the memo’s subject and first action, then open “What was sent to the LLM” under “Behind the numbers”.
 Optional if time allows: change inventory to 120,000 and run again; the decision flips to overstock and the memo turns calm.
+
+The memo wording changes from run to run; the forecast, range and order do not.
 
 If the network fails: the forecast and decision still appear without the memo, and this slide shows a full run.</aside>
 </section>

@@ -221,6 +221,44 @@ These go into the presentation notes.
 
 *What the agent did:* moved the app's range to a validation-based ±10% rule of thumb, scoped markdowns to the whole store in the prompt, rebuilt the model-selection slide, recovered every prompt and the benchmark memos from the session log, recorded a new live run for slide 11, added tests, and regenerated the slides PDF and Word notes.
 
+**Prompt 32**
+
+> Commit the working tree changes with a sensible message.
+
+*What the agent did:* committed the revisions to `main`.
+
+**Prompt 33**
+
+> Push it
+
+*What the agent did:* pushed the commit to the team repository.
+
+**Prompt 34**
+
+> can i see the locally hosted version?
+
+*What the agent did:* started the app locally and gave the address.
+
+**Prompt 35**
+
+> start the localhost for this build
+
+*What the agent did:* restarted the app from the pushed commit.
+
+## 2026-11-30
+
+**Prompt 36** (with a screenshot of a group text from a teammate about his interface changes)
+
+> Luis said he went through and made some changes. Please handle whatever i need to do on my end to make sure everything is good
+
+*What the agent did:* pulled the teammate's interface commit (`6be7180`), re-ran all checks, restarted the app, and confirmed the slides and notes still matched.
+
+**Prompt 37** (answering "Re-capture slide 11 and the notes screenshot in the new dark UI?")
+
+> Yes, re-capture
+
+*What the agent did:* recorded a new live run in the new interface (`evidence/live_run_2026-11-30.md`) and updated slide 11 and the notes.
+
 Not reproduced: the November 17–23 planning chat (claude.ai), whose transcript we don't have; its decisions are in the handoff brief `project-3-brief.md` attached to Prompt 1.
 
 ---
