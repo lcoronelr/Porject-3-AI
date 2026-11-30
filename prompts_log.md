@@ -259,6 +259,39 @@ These go into the presentation notes.
 
 *What the agent did:* recorded a new live run in the new interface (`evidence/live_run_2026-11-30.md`) and updated slide 11 and the notes.
 
+**Prompts 38–47** (November 30): questions about what Luis wanted to see, next steps, committing and pushing, adding a PowerPoint copy, launching the app, editing workflow, and getting an editable PowerPoint export from the deck. Exact wording and results are in the presentation notes, section 3a.
+
+**Prompt 48** (sent while working)
+
+> can you make the following changes to the slides and notes: 
+>
+> Changes to ask claude for on the slides:  
+>
+> 1. Add names to slide 1 –– Dakota Gordon, Matthew Steuerman, Luis Coronel  
+>
+> 2. Verify the $1.73T figure and verify the source on the year & update on the sources slide 
+>
+> 3. Delete optional from the AI model comparison slide 
+>
+>  
+> Changes to ask for on Notes:  
+>
+> 1. Update presentation notes to include names and updated figures 
+>
+> 2.
+
+*What the agent did:* added the names to slide 1 and the notes; verified $1.73 trillion and 6.5% of global retail sales against IHL Group's own September 10, 2025 release and cited it (Buzek, 2025) in place of the unverifiable Chain Store Age placeholder; removed "optional" from slide 10.
+
+**Prompt 49** (sent while working)
+
+> Also in the notes, leave a little note of who is responsible for each time:  
+>
+> * Matthew is slides 1-6
+> * Luis 7-11
+> * Dakota 12-16
+
+*What the agent did:* added the presenter to the notes' intro and to every slide heading.
+
 Not reproduced: the November 17–23 planning chat (claude.ai), whose transcript we don't have; its decisions are in the handoff brief `project-3-brief.md` attached to Prompt 1.
 
 ---

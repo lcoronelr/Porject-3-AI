@@ -76,7 +76,8 @@ function table(widths, rows, { keep = false, size } = {}) {
   });
 }
 
-const slide = (n, title, points) => [H2(`Slide ${n}. ${title}`), ...points.map((p) => (typeof p === "string" ? B(p) : p))];
+const presenter = (n) => (n <= 6 ? "Matthew" : n <= 11 ? "Luis" : "Dakota");
+const slide = (n, title, points) => [H2(`Slide ${n}. ${title} · presented by ${presenter(n)}`), ...points.map((p) => (typeof p === "string" ? B(p) : p))];
 const shot = fs.readFileSync(path.join(REPO, "evidence", "live_run_2026-11-30_app.png"));
 
 // --- verbatim records ---
@@ -95,7 +96,7 @@ const BENCH_SYSTEM = "You are a replenishment analyst at a large retail chain wr
 const children = [
   new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun("Retail Demand Planner")] }),
   P("**Presentation notes · BUS 3015 Project 3: Business Automation**"),
-  P("[Team member names] · December 2026"),
+  P("Dakota Gordon, Matthew Steuerman, Luis Coronel · December 2026"),
   Gap(),
   table([2200, 7160], [
     ["Item", "Details"],
@@ -108,8 +109,8 @@ const children = [
     ["Coding agent", "Claude Code (Anthropic, 2026a)"],
   ]),
   Gap(),
-  P("These notes give the supporting detail for each slide, a technical appendix, every AI prompt we used, and our sources. Suggested split: slides 1–5 [presenter 1], slides 6–10 [presenter 2], slides 11–16 [presenter 3]."),
-  P("**Short version of the talk:** skip slide 10 (model costs); everything it shows is in appendix 2.8."),
+  P("These notes give the supporting detail for each slide, a technical appendix, every AI prompt we used, and our sources."),
+  P("**Who presents what:** Matthew Steuerman, slides 1–6 · Luis Coronel, slides 7–11 · Dakota Gordon, slides 12–16. Each slide heading below names its presenter."),
 
   H1("1. Talking points by slide"),
 
@@ -119,7 +120,7 @@ const children = [
     "The faint lines behind the title are our real results: weekly totals of actual sales (solid) and our forecast (dashed) over the six test months.",
   ]),
   ...slide(2, "The business problem", [
-    "IHL Group estimates that out-of-stocks and overstocks together, which it calls inventory distortion, cost retailers about $1.73 trillion a year, roughly 6.5% of sales (Chain Store Age, [year]). [Confirm the figure and year from the article before presenting.]",
+    "IHL Group, a retail research firm, estimates that out-of-stocks and overstocks together, which it calls inventory distortion, cost retailers worldwide about $1.73 trillion a year, roughly 6.5% of global retail sales (Buzek, 2025). This is IHL’s 2025 estimate, from its September 10, 2025 release. It is one firm’s research, not an independent count, and covers all retail.",
     "Both mistakes cost money. Under-ordering loses the sale and can lose the customer. Over-ordering ties up cash and usually ends in markdowns.",
     "A better forecast of next week’s demand helps on both sides, which is why it is our prediction target. One caution: the data record sales, not demand. When a shelf was empty, the lost demand never shows up in the numbers.",
   ]),
@@ -172,7 +173,7 @@ const children = [
     "**One logical request per click:** model claude-opus-5-5 at low effort. The Anthropic SDK retries automatically (up to two more attempts) after a connection error, rate limit or server error. If Opus declines the request for safety reasons, the server-side fallback re-runs it on Anthropic’s recommended fallback model inside the same call. Any other failure leaves the forecast and decision on screen without a memo. The app shows which model wrote the memo.",
     "The API key is read from a local .env file that is never committed.",
   ]),
-  ...slide(10, "Choosing the LLM (optional)", [
+  ...slide(10, "Choosing the LLM", [
     "We sent the same three prompts (stockout, balanced and overstock for Store 1, department 1) to all four Claude models with the same settings on November 29, 2026, and checked every figure against what the rules computed. These runs used the original system prompt.",
     "**Numbers:** every model reproduced every figure we supplied. **Additions:** some memos added correct arithmetic of their own, and some added interpretations we did not supply, such as the markdowns lifting this department’s demand. **Length:** Sonnet ran over 180 words once, Fable twice. **Writing:** we preferred Opus’s prose; that is our judgment, not a measurement.",
     "Costs are projected API charges only, from the token counts the API reported and the published prices (Anthropic, n.d.). Full calculation in appendix 2.8. With three memos per model, the quality differences may be partly run-to-run variation.",
@@ -220,7 +221,7 @@ const children = [
     "Next steps: add an events calendar so weeks like July 4 aren’t missed, correct the low bias, and connect real inventory counts in units instead of a typed-in dollar number.",
   ]),
   ...slide(16, "References", [
-    "All sources are in APA 7th edition (section 5). The dataset link is the Singh (n.d.) Kaggle page; Walmart (2014) is the original competition.",
+    "All sources are in APA 7th edition (section 5). The dataset link is the Singh (n.d.) Kaggle page; Walmart (2014) is the original competition. The $1.73 trillion figure cites IHL Group’s own release (Buzek, 2025), which we read; the Chain Store Age write-up of it could not be opened for checking, so we cite the original.",
   ]),
 
   new Paragraph({ children: [new PageBreak()] }),
@@ -373,6 +374,18 @@ const children = [
     ["35", "", ["start the localhost for this build"], "Restarted the app from the pushed commit."],
     ["36", "November 30, with a screenshot of a group text from a teammate about his interface changes", ["Luis said he went through and made some changes. Please handle whatever i need to do on my end to make sure everything is good"], "Pulled the teammate’s interface commit, re-ran all checks, restarted the app and confirmed the slides and notes still matched."],
     ["37", "Answering “Re-capture slide 11 and the notes screenshot in the new dark UI?”", ["Yes, re-capture"], "Recorded a new live run in the new interface and updated slide 11 and these notes."],
+    ["38", "", ["was there anything else Luis wanted to see? he said he wanted something about documentation."], "Pointed to the live-run records in evidence/ and the teammate’s request to see a run."],
+    ["39", "", ["so what do i do?"], "Listed the remaining steps."],
+    ["40", "", ["commit and push them"], "Committed and pushed the updates."],
+    ["41", "", ["can you upload a .pptx version of the slideshow to the github"], "Added a picture-only PowerPoint copy with speaker notes."],
+    ["42", "", ["can you launch a locally hosted version of the github?"], "Started the app from the pushed version."],
+    ["43", "Sent while working", ["is it easier for you to make everything or have you make the edits as we go?"], "Recommended sending edits in batches so all files are rebuilt together."],
+    ["44", "", ["can you just make it editable or is that a big ask?"], "Found the deck’s built-in PowerPoint export and explained how to use it."],
+    ["45", "With a .pptx file attached", ["here it is"], "Found the file was the existing picture-only copy, not the deck’s export."],
+    ["46", "", ["Try again"], "Re-checked the file and confirmed it was the picture-only copy."],
+    ["47", "With the deck’s exported .pptx attached", ["here"], "Checked the editable export in PowerPoint: 16 slides, editable text, tables and speaker notes."],
+    ["48", "Sent while working", ["can you make the following changes to the slides and notes: ", "", "Changes to ask claude for on the slides:  ", "", "1. Add names to slide 1 –– Dakota Gordon, Matthew Steuerman, Luis Coronel  ", "", "2. Verify the $1.73T figure and verify the source on the year & update on the sources slide ", "", "3. Delete optional from the AI model comparison slide ", "", " ", "Changes to ask for on Notes:  ", "", "1. Update presentation notes to include names and updated figures ", "", "2."], "Added the names, verified the figure against IHL Group’s release and cited it, removed “optional”, and updated these notes."],
+    ["49", "Sent while working", ["Also in the notes, leave a little note of who is responsible for each time:  ", "", "* Matthew is slides 1-6", "* Luis 7-11", "* Dakota 12-16"], "Added the presenter to every slide heading in these notes."],
   ].flatMap(([n, ctx, lines, did]) => [
     P(`**Prompt ${n}**${ctx ? ` · ${ctx}` : ""}`, { spacing: { before: 160, after: 60 }, keepNext: true }),
     ...QS(lines, true),
@@ -435,8 +448,8 @@ const children = [
     "Anthropic. (n.d.). *Pricing*. Claude Platform Docs. Retrieved November 29, 2026, from [https://platform.claude.com/docs/en/about-claude/pricing](https://platform.claude.com/docs/en/about-claude/pricing)",
     "Anthropic. (2026a). *Claude Code* [Computer software]. https://claude.com/claude-code",
     "Anthropic. (2026b). *Claude Opus 5.5* [Large language model]. https://www.anthropic.com/claude",
-    "Chain Store Age. ([year]). *[Article headline on IHL Group inventory distortion]*. https://chainstoreage.com/ihl-group-inventory-issues-cause-17t-annual-losses",
-    "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.",
+    "Buzek, G. (2025, September 10). *Retail inventory crisis persists despite $172 billion in improvements*. IHL Group. https://www.ihlservices.com/news/analyst-corner/2025/09/retail-inventory-crisis-persists-despite-172-billion-in-improvements/",
+        "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.",
     "Singh, M. (n.d.). *Retail data analytics* [Data set]. Kaggle. [https://www.kaggle.com/datasets/manjeetsingh/retaildataset](https://www.kaggle.com/datasets/manjeetsingh/retaildataset)",
     "Streamlit. (2026). *Streamlit* (Version 1.67.0) [Computer software]. https://streamlit.io",
     "Walmart. (2014). *Walmart recruiting – Store sales forecasting* [Data set]. Kaggle. https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting",

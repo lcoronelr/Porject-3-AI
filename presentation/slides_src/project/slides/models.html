@@ -1,5 +1,5 @@
 <section id="models">
-<p class="eyebrow">03 · Choosing the LLM (optional slide)</p>
+<p class="eyebrow">03 · Choosing the LLM</p>
 <h2>All four models reproduced every figure we gave them; cost per memo differs 40×</h2>
 <table style="margin-top:48px">
 <tr><th style="width:24%">Model</th><th style="width:14%">Per memo</th><th style="width:14%">Per week</th><th style="width:14%">Per year</th><th style="width:34%">In our 3 test memos</th></tr>
@@ -10,9 +10,7 @@
 </table>
 <p class="small" style="margin-top:40px; max-width:1560px">We demo Opus 5.5 because we preferred its writing, a judgment rather than a measurement. Haiku 5.5 also reproduced every figure, for about 1/20th of the cost.</p>
 <div class="foot"><p>3 prompts per model, Nov 29, 2026; list prices (Anthropic, n.d.); 2,948 memos a week (421,570 ÷ 143) × 52; API charges only</p><p class="pg"></p></div>
-<aside>Skip this slide in a short version of the talk.
-
-How we compared: the same three prompts (stockout, balanced and overstock for Store 1, department 1) went to all four Claude models with the same settings, using the original version of our system prompt. We checked every number in every memo against what the rules computed.
+<aside>How we compared: the same three prompts (stockout, balanced and overstock for Store 1, department 1) went to all four Claude models with the same settings, using the original version of our system prompt. We checked every number in every memo against what the rules computed.
 
 What we saw: every model reproduced every figure we supplied. A few memos added correct arithmetic of their own (Opus and Haiku worked out the 57% jump; Haiku worked out $6,453 above target). Some added interpretations we hadn’t supplied: Opus and Fable said the store-wide markdowns would push this department’s demand up. Sonnet once ran to 192 words and offered to find transfer stores itself; Fable ran over 180 words twice. Opus and Haiku each called the decision “the rule layer” once, which led us to add a line to the prompt. One Sonnet memo’s opening was cut off in our log, so it was checked from its bullets on.
 

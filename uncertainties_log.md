@@ -112,3 +112,7 @@ Moments where the coding agent's code or advice needed checking, and how each wa
 26. **The prompt record needed reconciling with the session log.**
     *Resolution:* all 30 coding-agent prompts were checked word for word against the Claude Code session log (typos kept), the review prompt given to GPT Astra 6.2 and the submission instruction were added, and the benchmark and production versions of the app's prompts are now told apart. The November 17–23 planning chat is not in our files, so its prompts are not reproduced.
 
+27. **The headline statistic was unverified.**
+    The $1.73 trillion inventory-distortion figure came from a Chain Store Age link that automated tools could not open (HTTP 403), so the slide carried "[verify figure]" and a "[year]" placeholder.
+    *Resolution (2026-11-30):* checked against IHL Group's own release (Greg Buzek, September 10, 2025): "$1.73 trillion annually due to inventory distortion (the cost of out-of-stocks and overstocks)", "6.5% of global retail sales", described as IHL's 2025 research. Slide 2, the notes and both reference lists now cite that release (Buzek, 2025). It is one firm's estimate, which the notes say.
+
