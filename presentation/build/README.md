@@ -16,3 +16,11 @@ cd presentation\build\notes; npm install; node build.js ..\..\Presentation_Notes
 ```
 
 The PDF preview (`presentation/Presentation_Notes.pdf`) is exported from that DOCX by Word (Save As PDF).
+
+**PowerPoint copy.** `presentation/Retail_Demand_Planner_Slides.pptx` has one full-slide picture per slide (same look as
+the PDF; slide text is not editable) and each slide's speaker notes. Render the slides to `s01.png` … `s16.png`
+(1920×1080) from `export.html`, then:
+
+```powershell
+cd presentation\build\notes; node ..\build_pptx.js <folder of PNGs> ..\..\Retail_Demand_Planner_Slides.pptx
+```
