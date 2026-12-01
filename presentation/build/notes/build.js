@@ -213,7 +213,6 @@ const children = [
     "**Setup failure:** the first Python environment broke on Windows’ path-length limit. The agent read the error, moved the environment to a short path, and confirmed the packages loaded.",
     "**What stayed uncertain:** the memo comparison rests on three prompts per model; and the forecast-time realism issue (hindsight weather and CPI) was disclosed rather than fixed.",
     "**Lesson:** code that runs without errors isn’t necessarily correct. The date issue would never have raised an error, just produced wrong answers.",
-    "[Add our own experience: a moment one of us disagreed with the agent or rejected a suggestion.]",
   ]),
   ...slide(15, "Takeaways", [
     "A department manager gets a forecast, an order decision and a ready memo in one click, while a person stays in charge of the order.",
