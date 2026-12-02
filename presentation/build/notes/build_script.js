@@ -143,7 +143,7 @@ const children = [
     "And errors aren’t spread evenly: small type-C stores were under-forecast 70 percent of the time, versus 64 for type A and 59 for type B. A real deployment should track errors by store group.",
   ]),
   ...slide(14, "Working with the coding agent", 0, [], [
-    "We built this with Claude Code, an AI coding agent, and we logged every prompt and every time we doubted its work.",
+    "We built this with Claude Code, an AI coding agent, and we kept a log of our prompts and of times we doubted its work. Claude also helped make these slides and our notes, and we went through and edited both ourselves.",
     "Four examples. The dates: 05/02/2010 means February 5th. Read the American way, most dates would come out wrong or not load at all. A row count can’t catch that, so we checked that it reads as Friday, February 5th, and that every date is a Friday, seven days apart.",
     "The test set favored the other model, and we kept the validation winner, as Matthew explained.",
     "A plus-57-percent forecast looked like a bug, but the same week in 2011 jumped the same way, so the pattern is real. Whether the 2012 forecast was right, we can’t know, because the data stops before that week.",
@@ -156,7 +156,7 @@ const children = [
     "Next we’d add an events calendar for weeks like July 4th, correct the low bias, and connect real inventory counts.",
   ]),
   ...slide(16, "References", 0, ["Leave this slide up during questions."], [
-    "Our sources are on this slide, and the full details, including every AI prompt we used, are in our notes. Thanks — we’re happy to take questions.",
+    "Our sources are on this slide, and the full details, including the main AI prompts we used, are in our notes. Thanks — we’re happy to take questions.",
   ]),
 
   H1("Likely questions"),
@@ -167,7 +167,7 @@ const children = [
   B("**Why dollars and not units?** The dataset only has sales dollars, no unit counts or inventory, so orders are in retail dollars and the manager still decides which items to buy."),
   B("**What does it cost to run?** About one cent per memo on Opus 5.5. At chain scale, roughly 2,948 memos a week, that’s about 1,487 dollars a year in API charges, or about 74 on Haiku."),
   B("**What if the AI is wrong or down?** The forecast and decision come from our own model and rules, so they still show. The memo is only a draft, and the exact numbers are shown beside it for checking."),
-  B("**Why did you use an AI coding agent?** The assignment required one. We checked its work rather than trusting it, and the notes list every prompt and every check."),
+  B("**Why did you use an AI coding agent?** The assignment required one. We checked its work rather than trusting it, and the notes list our main prompts and checks."),
 ];
 
 const total = Object.values(totals).reduce((a, b) => a + b, 0);

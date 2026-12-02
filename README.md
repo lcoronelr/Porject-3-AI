@@ -17,7 +17,7 @@ store history      next week's sales ($)       rules: stockout / overstock /    
 | `rules.py` | The decision layer: compares forecast with inventory, picks a tier, builds the LLM prompt. |
 | `llm.py` | The single Claude API call that writes the memo. |
 | `app.py` | The Streamlit app. Loads the saved model; never retrains. |
-| `prompts_log.md` | Every prompt given to the AI coding agent (for the presentation notes). |
+| `prompts_log.md` | The main prompts given to the AI coding agent (also in the presentation notes). |
 | `uncertainties_log.md` | Design decisions and moments where the agent's work needed checking (for the reflection). |
 | `tests/test_pipeline.py` | Checks: decision tiers, model loads without retraining, forecast and decision survive an LLM failure (mocked; no paid calls). |
 | `evidence/` | Recorded runs: the Nov 29 LLM benchmark (recovered), the slide-11 live run, and verbatim prompt texts. |
